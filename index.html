@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herrajes ROMA — Tu recorrido con Romi</title>
+<meta name="description" content="Conocé Herrajes ROMA en un recorrido interactivo con Romi.">
+<meta property="og:title" content="Bienvenido a Herrajes ROMA">
+<meta property="og:description" content="Conocé la empresa en un recorrido interactivo con Romi.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://induccion.herrajesroma.com.ar/portada.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -28,7 +33,7 @@
 </template>
 <style>
   :root {
-    --primary: #00B388;
+    --primary: #1BAB7F;
     --primary-dark: #008F6C;
     --primary-deeper: #00684F;
     --primary-pale: #E8F8F2;
@@ -2379,7 +2384,8 @@
   const flow = [
     { scene: 0, type: 'msg', text: '¡Hola! Soy <strong>Romi</strong>, tu guía en Herrajes ROMA 👋' },
     { scene: 0, type: 'msg', text: 'Te doy la bienvenida en nombre de Recursos Humanos. Vamos a recorrer juntos la empresa: historia, valores, dueños, comunicación, eventos y seguridad.' },
-    { scene: 0, type: 'ask', text: 'Antes de arrancar, ¿cómo te llamás?', field: 'nombre', placeholder: 'Tu nombre' },
+        { scene: 0, type: 'msg', text: 'Antes de empezar: los datos que me des los guarda Herrajes ROMA ([Herrajes Roma S.A.I.C.], Gral. Roca 4615, Florida) en una planilla de Google, y los usa Recursos Humanos para armar tu legajo. Si preferís no cargar alguno, hablalo con RR.HH. Podés pedir verlos, corregirlos o eliminarlos en personal@herrajesroma.com.ar.' },
+    { scene: 0, type: 'ask', text: 'Vamos a arrancar, ¿cómo te llamás?', field: 'nombre', placeholder: 'Tu nombre' },
     { scene: 0, type: 'msg', text: '¡Encantada, <strong>{nombre}</strong>! 🌿 Si en algún momento querés moverme, agarrame del manijita arriba a la izquierda y arrastrame.' },
     { scene: 0, type: 'continue', label: 'Comenzar el recorrido', nextScene: 1 },
 
@@ -2788,12 +2794,12 @@
     }
     try {
       // Apps Script con doPost requiere fetch sin custom headers para evitar preflight
-      await fetch(SHEETS_WEBHOOK_URL, {
+            const respuesta = await fetch(SHEETS_WEBHOOK_URL, {
         method: 'POST',
-        mode: 'no-cors',
         body: JSON.stringify(userData),
       });
-      return true;
+      const resultado = await respuesta.json();
+      return resultado.ok === true;
     } catch(e) {
       console.error('Sheets submit failed:', e);
       try { localStorage.setItem('romi-data-' + Date.now(), JSON.stringify(userData)); } catch(e){}
